@@ -1,0 +1,47 @@
+
+
+Необходимо использовать проект из урока "Урок 1. Автоматизируем поисковики".
+
+Добавить тест, проверяющий, что первая ссылка в выдаче ведет на сайт https://www.selenium.dev/
+
+Для этого нужно создать вспомогательный метод, который будет кликать на требуемый элемент списка.
+Метод принимает в себя сам список элементов, и порядковый номер элемента, по которому нужно кликнуть.
+По желанию можно добавить вывод в консоль сообщения о клике.
+После чего создать коммит, сделать push. И приложить тут ссылку на репозиторий.
+
+
+
+Возможные проблемы:
+
+1. Не получается кликнуть на элемент из-за StaleElementReferenceException,
+можно воспользоваться явным ожиданием:
+
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(6));
+wait.until(ExpectedConditions.and(
+ExpectedConditions.attributeContains(By.cssSelector("h2 > a[href]"), "href", "selenium"),
+ExpectedConditions.elementToBeClickable(By.cssSelector("h2 > a[href]"))
+));
+List results = driver.findElements(By.cssSelector("h2 > a[href]"));
+
+
+
+2. При нажатии на результат открывается новая вкладка. Код для перехода на следующую вкладку:
+
+ ArrayList tabs = new ArrayList<> (driver.getWindowHandles());
+        if (tabs.size() > 1) driver.switchTo().window(tabs.get(1).toString());
+
+
+P.S. локаторы могут поменяться, см второе видео:
+
+  wait.until(ExpectedConditions.and(
+                ExpectedConditions.textToBePresentInElementLocated(By.cssSelector(":not(.b_adurl) > cite"), "selenium"),
+                ExpectedConditions.elementToBeClickable(By.cssSelector(":not(.b_adurl) > cite"))
+        ));
+
+
+
+upd 07.05.2025
+Локатор сейчас такой:
+
+//a[contains(@class, 'tilk')][contains(@href, 'selenium.dev')]
+
